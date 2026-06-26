@@ -169,51 +169,39 @@
         </div>
       </section>
 
-      <!-- Brand Narrative (Philosophy) Split Section -->
-      <section class="relative z-25 bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
-        <div class="max-w-container-max mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div class="aspect-[1.58] rounded-xl overflow-hidden shadow-xl border border-secondary/10 bg-white">
-              <img class="w-full h-full object-cover mix-blend-multiply hover:scale-102 smooth-transition" src="/assets/collection_classic.jpg" alt="AURA Classic Scents Collection"/>
-            </div>
-            <div class="lg:pl-8">
-              <span class="font-label-lg text-label-lg text-secondary uppercase tracking-widest block mb-4">The Philosophy</span>
-              <h2 class="font-display-lg text-display-lg text-primary mb-6">Pure as Water,<br>Rich as Gold</h2>
-              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8">
-                Crafted in Paris, our fragrances are distilled to capture the raw elegance of nature. A symphony of amber and light, designed for those who appreciate the quiet luxury of absolute purity. Every drop is a testament to meticulous artistry.
-              </p>
-              <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 text-primary font-label-lg uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary smooth-transition">
-                <span>View Atelier Blends</span>
-                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-              </button>
-            </div>
-          </div>
+      <!-- Brand Narrative (Philosophy) Section (Transparent background, Canvas visible underneath) -->
+      <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-background/30 pointer-events-none"></div>
+        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
+          <span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] block mb-4">The Philosophy</span>
+          <h2 class="font-display-lg text-display-lg text-primary mb-6">Pure as Water,<br>Rich as Gold</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl mx-auto">
+            Crafted in Paris, our fragrances are distilled to capture the raw elegance of nature. A symphony of amber and light, designed for those who appreciate the quiet luxury of absolute purity. Every drop is a testament to meticulous artistry.
+          </p>
+          <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-DEFAULT font-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors shadow-lg smooth-transition">
+            <span>View Atelier Blends</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
         </div>
       </section>
 
-      <!-- Olfactive Atelier Section (Solid background) -->
-      <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
-        <div class="max-w-container-max mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div class="lg:pr-8">
-              <span class="font-label-lg text-label-lg text-primary uppercase tracking-widest block mb-4">The Atelier</span>
-              <h2 class="font-display-lg text-display-lg text-on-background mb-6">Curating Time & Essence</h2>
-              <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
-                Our master perfumers capture slices of nature's beauty in geometric, hand-polished crystal. The collection represents an evolution of scent, from fresh solar minerals to deep, resinous ouds.
-              </p>
-              <div class="flex gap-8">
-                <div>
-                  <span class="font-display-lg text-4xl text-primary font-light">08</span>
-                  <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Exclusive Blends</span>
-                </div>
-                <div class="border-l border-secondary/20 pl-8">
-                  <span class="font-display-lg text-4xl text-primary font-light">238</span>
-                  <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Numbered Bottles</span>
-                </div>
-              </div>
+      <!-- Olfactive Atelier Section (Transparent background, Canvas visible underneath) -->
+      <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-background/30 pointer-events-none"></div>
+        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
+          <span class="font-label-lg text-label-lg text-primary uppercase tracking-[0.2em] block mb-4">The Atelier</span>
+          <h2 class="font-display-lg text-display-lg text-on-background mb-6">Curating Time & Essence</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl mx-auto">
+            Our master perfumers capture slices of nature's beauty in geometric, hand-polished crystal. The collection represents an evolution of scent, from fresh solar minerals to deep, resinous ouds.
+          </p>
+          <div class="flex justify-center gap-12 mt-6">
+            <div>
+              <span class="font-display-lg text-5xl text-primary font-light block">08</span>
+              <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Exclusive Blends</span>
             </div>
-            <div class="aspect-[1.82] rounded-xl overflow-hidden shadow-xl border border-secondary/10 bg-white">
-              <img class="w-full h-full object-cover mix-blend-multiply hover:scale-102 smooth-transition" src="/assets/collection_atelier.jpg" alt="AURA Atelier Collection"/>
+            <div class="border-l border-secondary/20 pl-12">
+              <span class="font-display-lg text-5xl text-primary font-light block">238</span>
+              <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Numbered Bottles</span>
             </div>
           </div>
         </div>
@@ -302,6 +290,47 @@
             </div>
             <div class="aspect-square rounded-xl overflow-hidden relative">
               <img class="w-full h-full object-cover" data-alt="A highly detailed, abstract macro photograph representing the ingredients of a luxury perfume." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqtflxOw1Y7kvfNbdum_2kPM14ETYCliTpKjPkqMER4auH-SBG3MT540kHN7j6vvujVp88vQGoLcUHFr05TpEtEQYD8O5TzxprC_LEPoe7TSlAqVgYpnodwHNN7Mq1cVQW86fXa312h_IuxURcHB-_3PdZ6C2wOuQZRC-OC93MaTP9cwPY_-gnAzwBlOJFMs5H8zpMeIsL-qiBVmwxLhJSQSaE0KOA1lbVj5ydOXpFT3lgbImIs_-cYf3YwFPC97Jgz2d7NgJi0-A"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Olfactive Gallery Section (Solid background, added at the bottom) -->
+      <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="text-center mb-16">
+            <span class="font-label-lg text-label-lg text-primary uppercase tracking-[0.2em] block mb-4">The Gallery</span>
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Our Visual Collections</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Explore the captured aesthetics of our signature Classic blends and exclusive Atelier collection.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Classic Collection Card -->
+            <div class="group rounded-xl overflow-hidden shadow-lg border border-secondary/10 bg-white p-6 transition-all duration-300 hover:shadow-xl">
+              <div class="aspect-[1.58] rounded-lg overflow-hidden bg-surface-container-low mb-6">
+                <img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-103 smooth-transition" src="/assets/collection_classic.jpg" alt="AURA Classic Scents Collection"/>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-2">The Classic Blends</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                A symphony of amber, light, and natural distillates capturing timeless, quiet luxury.
+              </p>
+              <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 text-primary font-label-lg uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary smooth-transition">
+                <span>Explore Classics</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </button>
+            </div>
+            <!-- Atelier Collection Card -->
+            <div class="group rounded-xl overflow-hidden shadow-lg border border-secondary/10 bg-white p-6 transition-all duration-300 hover:shadow-xl">
+              <div class="aspect-[1.58] rounded-lg overflow-hidden bg-surface-container-low mb-6">
+                <img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-103 smooth-transition" src="/assets/collection_atelier.jpg" alt="AURA Atelier Collection"/>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-2">The Atelier Masterpieces</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Geometric, hand-polished crystal housing rare mineral profiles and deep resinous ouds.
+              </p>
+              <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 text-primary font-label-lg uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary smooth-transition">
+                <span>Explore Atelier</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </button>
             </div>
           </div>
         </div>
