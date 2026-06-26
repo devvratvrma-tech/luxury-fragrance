@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AURA | The Essence of Liquid Gold</title>
+    
+    <!-- Tailwind CSS with form and container query plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts: Bodoni Moda and Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#261900",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary-container": "#a6a5a1",
+                        "surface-dim": "#dcd9d9",
+                        "outline-variant": "#d1c5b4",
+                        "on-surface-variant": "#4e4639",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-primary-container": "#4e3700",
+                        "background": "#fcf9f8",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "surface-variant": "#e5e2e1",
+                        "primary-fixed": "#ffdea5",
+                        "on-error": "#ffffff",
+                        "tertiary": "#5e5e5b",
+                        "secondary-fixed-dim": "#f8b988",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#775a19",
+                        "surface-container": "#f0eded",
+                        "inverse-surface": "#313030",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-surface": "#1c1b1b",
+                        "outline": "#7f7667",
+                        "surface-tint": "#775a19",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#ffbf8d",
+                        "inverse-primary": "#e9c176",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#83532a",
+                        "on-secondary-container": "#794b23",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-tertiary-container": "#3b3b38",
+                        "on-background": "#1c1b1b",
+                        "primary-container": "#c5a059",
+                        "primary-fixed-dim": "#e9c176",
+                        "on-secondary-fixed-variant": "#673c15",
+                        "tertiary-fixed": "#e4e2dd",
+                        "surface-container-high": "#eae7e7"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "element-gap": "24px",
+                        "section-gap": "120px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "margin-desktop": "80px",
+                        "container-max": "1280px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "label-lg": ["Manrope"],
+                        "headline-sm": ["Bodoni Moda"],
+                        "display-lg": ["Bodoni Moda"],
+                        "headline-md": ["Bodoni Moda"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom stylesheet for custom scrollbar, loader, canvas container overlay -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="bg-background text-on-background font-body-md min-h-screen antialiased overflow-x-hidden">
+    
+    <!-- Premium Loader Screen (AURA Light-Mode branded) -->
+    <div id="loader" class="loader-container">
+      <div class="loader-content">
+        <h2 class="loader-title">AURA</h2>
+        <div class="loader-spinner-wrapper">
+          <div class="loader-spinner"></div>
+          <div class="loader-percentage" id="loader-pct">0%</div>
+        </div>
+        <p class="loader-status">Preloading luxury fragrance assets...</p>
+      </div>
+    </div>
+
+    <!-- Fixed Animation Canvas Background -->
+    <div class="canvas-container">
+      <canvas id="animation-canvas"></canvas>
+    </div>
+
+    <!-- TopNavBar -->
+    <nav class="bg-white/70 backdrop-blur-xl fixed top-0 w-full z-50 h-20 border-b border-secondary/10">
+      <div class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto h-full">
+        <div class="flex items-center gap-8 hidden md:flex">
+          <a id="nav-collections" class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300 cursor-pointer" href="javascript:void(0)">Collections</a>
+          <a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">The Essence</a>
+          <a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About</a>
+        </div>
+        <a class="font-headline-md text-headline-md text-primary tracking-tighter hover:opacity-80 transition-opacity duration-300" href="/">AURA</a>
+        <div class="flex items-center gap-6">
+          <button class="text-primary hover:opacity-80 transition-opacity duration-300 scale-95 transition-transform duration-200">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+          </button>
+          <button class="text-primary hover:opacity-80 transition-opacity duration-300 scale-95 transition-transform duration-200">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+          </button>
+          <button id="nav-shop" class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-DEFAULT font-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors">Shop Now</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+      
+      <!-- Hero Section (Transparent background, Canvas visible underneath) -->
+      <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-white/10 via-transparent to-background/50 pointer-events-none"></div>
+        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
+          <span class="welcome-text block font-label-lg text-label-lg uppercase tracking-[0.2em] text-primary mb-4 opacity-0 transform translate-y-3 transition-all duration-[1200ms] ease-out">
+            Welcome to the world of luxury fragrances
+          </span>
+          <h1 class="font-display-lg text-display-lg text-on-primary-fixed mb-6 drop-shadow-sm">The Essence of Liquid Gold</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Discover AURA — where scent meets the purity of water in an alchemy of raw elegance.</p>
+          <button id="hero-explore" class="bg-primary text-on-primary px-8 py-4 rounded-DEFAULT font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors shadow-[0_4px_40px_rgba(119,90,25,0.15)] smooth-transition hover:-translate-y-1">
+            Explore the Collection
+          </button>
+        </div>
+      </section>
+
+      <!-- Brand Narrative (Philosophy) Split Section -->
+      <section class="relative z-25 bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="aspect-[1.58] rounded-xl overflow-hidden shadow-xl border border-secondary/10 bg-white">
+              <img class="w-full h-full object-cover mix-blend-multiply hover:scale-102 smooth-transition" src="/assets/collection_classic.jpg" alt="AURA Classic Scents Collection"/>
+            </div>
+            <div class="lg:pl-8">
+              <span class="font-label-lg text-label-lg text-secondary uppercase tracking-widest block mb-4">The Philosophy</span>
+              <h2 class="font-display-lg text-display-lg text-primary mb-6">Pure as Water,<br>Rich as Gold</h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8">
+                Crafted in Paris, our fragrances are distilled to capture the raw elegance of nature. A symphony of amber and light, designed for those who appreciate the quiet luxury of absolute purity. Every drop is a testament to meticulous artistry.
+              </p>
+              <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 text-primary font-label-lg uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary smooth-transition">
+                <span>View Atelier Blends</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Olfactive Atelier Section (Solid background) -->
+      <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="lg:pr-8">
+              <span class="font-label-lg text-label-lg text-primary uppercase tracking-widest block mb-4">The Atelier</span>
+              <h2 class="font-display-lg text-display-lg text-on-background mb-6">Curating Time & Essence</h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                Our master perfumers capture slices of nature's beauty in geometric, hand-polished crystal. The collection represents an evolution of scent, from fresh solar minerals to deep, resinous ouds.
+              </p>
+              <div class="flex gap-8">
+                <div>
+                  <span class="font-display-lg text-4xl text-primary font-light">08</span>
+                  <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Exclusive Blends</span>
+                </div>
+                <div class="border-l border-secondary/20 pl-8">
+                  <span class="font-display-lg text-4xl text-primary font-light">238</span>
+                  <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Numbered Bottles</span>
+                </div>
+              </div>
+            </div>
+            <div class="aspect-[1.82] rounded-xl overflow-hidden shadow-xl border border-secondary/10 bg-white">
+              <img class="w-full h-full object-cover mix-blend-multiply hover:scale-102 smooth-transition" src="/assets/collection_atelier.jpg" alt="AURA Atelier Collection"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Showcase (Solid background - Slides up and covers the canvas) -->
+      <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Signature Scents</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Curated masterpieces of olfactive art.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <!-- Product 1 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[3/4] mb-6 overflow-hidden rounded-lg bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" data-alt="A minimalist, high-end studio shot of a luxurious perfume bottle named 'AURA Deep Gold'." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_3s_tjfPmXcHvxAutZjGocMNFK5XrOjT0bnSOEPfp2GheGROknZ4EQDb9ppkXQkmzaULpa1h0nCoNNATSiuGxJREvpB6BpNpuWbnOZ_MhVHhTqqRkofWmS6gDQV9kC-VvGIOS7Oy5dy4QdxdKqN7HuQJM9k20UhLW-pEkVnweQ2f32IFnZrxkOaMFEHamyo2paxwZM1aZ7x9lnD7OPsIU2_No5CPLWsKkiR1NMZrMmD8YcYUMSzdIzVeDupLe574lLkopmSNCl7w"/>
+              </div>
+              <div class="text-center">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">AURA Deep Gold</h3>
+                <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-4">Eau de Parfum</p>
+                <a class="inline-block border-b border-primary text-primary font-label-md uppercase tracking-widest pb-1 hover:text-secondary smooth-transition" href="#">Discover</a>
+              </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[3/4] mb-6 overflow-hidden rounded-lg bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" data-alt="A minimalist, high-end studio shot of a luxurious perfume bottle named 'NOIR Rich Amber'." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTAkVxl867k-sstftV315Xo9eWyc1cD-UxEgl_lLBInfALBL5PVrjQ0ZD4yNc4l74UhSZ1m4t7Fm1GQI_agh80o3k3ZQmy1pC--tJ4bVq8IsULHRNkB_XsbGwaQfRjy1bU5A-bNEK2bRan-TymUnrq6GVSUIETj86rG5x3AKjOd-R93vtc2NCTlCBUWSjYMpjSE_IY9Defedb4FPn7Cv6ocsSES_iY4qKuzgktinv0u2Cmh_PY4_3P-jN8XE4h6p6HJBYGL8g8iM"/>
+              </div>
+              <div class="text-center">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">NOIR Rich Amber</h3>
+                <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-4">Eau de Parfum</p>
+                <a class="inline-block border-b border-primary text-primary font-label-md uppercase tracking-widest pb-1 hover:text-secondary smooth-transition" href="#">Discover</a>
+              </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[3/4] mb-6 overflow-hidden rounded-lg bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" data-alt="A minimalist, high-end studio shot of a luxurious perfume bottle named 'ELIXIR Amber'." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDz_fmF9JP40k3AFDaavuDmBBTO_aW-XtbdZAQM5WlnlAsN6LWMRPETH9fjyN_mvixV7HlqXQxd_Ug5LW-OShAPVofk9BhIgHcPERFfjyHmXHuV8LvUBEpwwpu29zrDqvZUNZqDnRaRo7QgKkECdrfWckYKYHjklL_ReHIyq6AsJ9LapPxQ1ejm7-7_UZMqyHghFG2pt94PD7TkO6gECZ6RV2RE2hma4IBpPEFx0UFV6mDkeQUTWBJXrp8lrqxw5-WmiIJBCPpBhc"/>
+              </div>
+              <div class="text-center">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">ELIXIR Amber</h3>
+                <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-4">Eau de Parfum</p>
+                <a class="inline-block border-b border-primary text-primary font-label-md uppercase tracking-widest pb-1 hover:text-secondary smooth-transition" href="#">Discover</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingredients/Process (Solid background - Covers canvas) -->
+      <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">The Alchemy of Scent</h2>
+              <div class="space-y-6">
+                <div class="flex items-start gap-4 border-b border-secondary/10 pb-6">
+                  <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary">water_drop</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Golden Amber</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Sourced from ancient resins, providing a warm, lingering foundation.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 border-b border-secondary/10 pb-6">
+                  <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary">spa</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Velvet Musk</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">A delicate, skin-like softness that grounds the brighter notes.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 pb-6">
+                  <div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary">flare</span>
+                  </div>
+                  <div>
+                    <h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Pure Essence</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Distilled with absolute clarity to mimic the crystalline nature of water.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="aspect-square rounded-xl overflow-hidden relative">
+              <img class="w-full h-full object-cover" data-alt="A highly detailed, abstract macro photograph representing the ingredients of a luxury perfume." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqtflxOw1Y7kvfNbdum_2kPM14ETYCliTpKjPkqMER4auH-SBG3MT540kHN7j6vvujVp88vQGoLcUHFr05TpEtEQYD8O5TzxprC_LEPoe7TSlAqVgYpnodwHNN7Mq1cVQW86fXa312h_IuxURcHB-_3PdZ6C2wOuQZRC-OC93MaTP9cwPY_-gnAzwBlOJFMs5H8zpMeIsL-qiBVmwxLhJSQSaE0KOA1lbVj5ydOXpFT3lgbImIs_-cYf3YwFPC97Jgz2d7NgJi0-A"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter (Solid background - Covers canvas) -->
+      <section class="relative z-25 bg-surface-variant py-section-gap px-margin-mobile md:px-margin-desktop text-center">
+        <div class="max-w-xl mx-auto">
+          <span class="material-symbols-outlined text-primary text-4xl mb-6 block" style="font-variation-settings: 'FILL' 0;">mail</span>
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Join the AURA Circle</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-8">Receive early access to new collections and exclusive olfactive experiences.</p>
+          <form class="flex flex-col sm:flex-row gap-4">
+            <input class="flex-1 bg-surface border-b border-secondary/20 border-t-0 border-x-0 focus:ring-0 focus:border-primary px-4 py-3 font-body-md text-on-surface outline-none bg-white/50 backdrop-blur-sm" placeholder="Your email address" required="" type="email"/>
+            <button class="bg-primary text-on-primary px-8 py-3 rounded-DEFAULT font-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Footer (Solid background - Covers canvas) -->
+    <footer class="relative z-25 bg-surface w-full py-section-gap border-t border-secondary/10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+        <div class="col-span-1 md:col-span-2">
+          <a class="font-headline-sm text-headline-sm text-primary inline-block mb-6 opacity-70 hover:opacity-100 transition-opacity" href="/">AURA</a>
+          <p class="font-label-md text-label-md uppercase text-on-surface-variant mb-1">© 2024 AURA PERFUMES. ALL RIGHTS RESERVED.</p>
+          <p class="font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant/70">Designed & Developed by <span class="text-primary font-bold">Devvrat Verma</span></p>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h4 class="font-label-md text-label-md uppercase text-primary font-bold">Legal</h4>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacy Policy</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Terms of Service</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h4 class="font-label-md text-label-md uppercase text-primary font-bold">Support</h4>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Shipping &amp; Returns</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Full-Screen Collection Overlay/Drawer -->
+    <div id="collection-drawer" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-opacity duration-500">
+      <!-- Backdrop overlay -->
+      <div class="drawer-backdrop absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+      
+      <!-- Drawer Content -->
+      <div class="drawer-content w-full md:w-[650px] lg:w-[850px] h-full absolute right-0 bg-[#fcf9f8] shadow-2xl flex flex-col translate-x-full transition-transform duration-500 ease-out border-l border-secondary/15 z-10">
+        
+        <!-- Drawer Header -->
+        <div class="p-6 md:p-8 border-b border-secondary/10 flex justify-between items-center">
+          <div>
+            <h2 class="font-headline-md text-headline-md text-primary tracking-wide">AURA Fragrance Collection</h2>
+            <p class="font-label-md text-label-md text-on-surface-variant mt-1">Explore the complete catalog of luxury essences.</p>
+          </div>
+          <button id="close-drawer" class="w-10 h-10 rounded-full border border-secondary/20 flex items-center justify-center text-on-surface hover:text-primary hover:border-primary smooth-transition">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="px-6 md:px-8 py-4 border-b border-secondary/5 flex flex-wrap gap-2 items-center">
+          <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mr-2">Filter by Profile:</span>
+          <button class="filter-tab active px-4 py-2 border border-primary bg-primary text-white rounded-full font-label-md text-xs uppercase tracking-wider smooth-transition" data-filter="all">All</button>
+          <button class="filter-tab px-4 py-2 border border-secondary/20 text-on-surface-variant rounded-full font-label-md text-xs uppercase tracking-wider hover:border-primary hover:text-primary smooth-transition" data-filter="amber">Amber</button>
+          <button class="filter-tab px-4 py-2 border border-secondary/20 text-on-surface-variant rounded-full font-label-md text-xs uppercase tracking-wider hover:border-primary hover:text-primary smooth-transition" data-filter="woody">Woody</button>
+          <button class="filter-tab px-4 py-2 border border-secondary/20 text-on-surface-variant rounded-full font-label-md text-xs uppercase tracking-wider hover:border-primary hover:text-primary smooth-transition" data-filter="floral">Floral</button>
+          <button class="filter-tab px-4 py-2 border border-secondary/20 text-on-surface-variant rounded-full font-label-md text-xs uppercase tracking-wider hover:border-primary hover:text-primary smooth-transition" data-filter="fresh">Fresh</button>
+        </div>
+
+        <!-- Product Catalog Scroll Grid -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8" id="catalog-products-container">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+            
+            <!-- Fragrance 1 (Amber) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="amber">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_3s_tjfPmXcHvxAutZjGocMNFK5XrOjT0bnSOEPfp2GheGROknZ4EQDb9ppkXQkmzaULpa1h0nCoNNATSiuGxJREvpB6BpNpuWbnOZ_MhVHhTqqRkofWmS6gDQV9kC-VvGIOS7Oy5dy4QdxdKqN7HuQJM9k20UhLW-pEkVnweQ2f32IFnZrxkOaMFEHamyo2paxwZM1aZ7x9lnD7OPsIU2_No5CPLWsKkiR1NMZrMmD8YcYUMSzdIzVeDupLe574lLkopmSNCl7w" alt="AURA Deep Gold"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">AURA Deep Gold</h3>
+                    <span class="font-label-lg text-sm text-primary">$240</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Amber Woody</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Resinous gold amber and smooth Madagascar vanilla layered with cedar.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 2 (Amber) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="amber">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTAkVxl867k-sstftV315Xo9eWyc1cD-UxEgl_lLBInfALBL5PVrjQ0ZD4yNc4l74UhSZ1m4t7Fm1GQI_agh80o3k3ZQmy1pC--tJ4bVq8IsULHRNkB_XsbGwaQfRjy1bU5A-bNEK2bRan-TymUnrq6GVSUIETj86rG5x3AKjOd-R93vtc2NCTlCBUWSjYMpjSE_IY9Defedb4FPn7Cv6ocsSES_iY4qKuzgktinv0u2Cmh_PY4_3P-jN8XE4h6p6HJBYGL8g8iM" alt="NOIR Rich Amber"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">NOIR Rich Amber</h3>
+                    <span class="font-label-lg text-sm text-primary">$260</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Spicy Amber</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Dark honey, cardamom spice, and rich amber resins.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 3 (Fresh) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="fresh">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDz_fmF9JP40k3AFDaavuDmBBTO_aW-XtbdZAQM5WlnlAsN6LWMRPETH9fjyN_mvixV7HlqXQxd_Ug5LW-OShAPVofk9BhIgHcPERFfjyHmXHuV8LvUBEpwwpu29zrDqvZUNZqDnRaRo7QgKkECdrfWckYKYHjklL_ReHIyq6AsJ9LapPxQ1ejm7-7_UZMqyHghFG2pt94PD7TkO6gECZ6RV2RE2hma4IBpPEFx0UFV6mDkeQUTWBJXrp8lrqxw5-WmiIJBCPpBhc" alt="ELIXIR Amber"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">ELIXIR Amber</h3>
+                    <span class="font-label-lg text-sm text-primary">$250</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Fresh Amber</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Crisp Calabrian bergamot and mineral ambergris on a dry sandalwood base.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 4 (Woody - Generated) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="woody">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="/assets/oud_imperial.png" alt="OUD IMPÉRIAL"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">OUD IMPÉRIAL</h3>
+                    <span class="font-label-lg text-sm text-primary">$320</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Rare Woody</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Deep, smoky oudwood combined with warm saffron spices and creamy sandalwood.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 5 (Floral - Generated) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="floral">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="/assets/rose_de_minuit.png" alt="ROSE DE MINUIT"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">ROSE DE MINUIT</h3>
+                    <span class="font-label-lg text-sm text-primary">$280</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Dark Floral</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Voluptuous midnight Damascus rose, earthy patchouli leaf, and dark spices.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 6 (Fresh - Generated) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="fresh">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="/assets/celeste_cocos.png" alt="CÉLESTE COCOS"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">CÉLESTE COCOS</h3>
+                    <span class="font-label-lg text-sm text-primary">$225</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Fresh Solar</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Sun-drenched coconut flesh, white jasmine blossom, and crystalline marine salt.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 7 (Woody - Generated) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="woody">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="/assets/santal_supreme.png" alt="SANTAL SUPRÊME"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">SANTAL SUPRÊME</h3>
+                    <span class="font-label-lg text-sm text-primary">$290</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Woody Classic</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Smooth Australian sandalwood, warm cardamom seeds, and dry Virginia cedarwood.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+            <!-- Fragrance 8 (Woody - Generated) -->
+            <div class="catalog-card group bg-white border border-secondary/10 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-shadow duration-300" data-category="woody">
+              <div class="aspect-square w-full mb-4 overflow-hidden rounded bg-surface-container-low relative">
+                <img class="w-full h-full object-cover group-hover:scale-105 smooth-transition mix-blend-multiply" src="/assets/vetiver_velours.png" alt="VETIVER VÉLOURS"/>
+              </div>
+              <div class="flex flex-col h-[130px] justify-between">
+                <div>
+                  <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-headline-sm text-lg text-on-surface">VETIVER VÉLOURS</h3>
+                    <span class="font-label-lg text-sm text-primary">$245</span>
+                  </div>
+                  <span class="font-label-md text-[10px] text-primary uppercase tracking-widest block mb-2">Earthy Woody</span>
+                  <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Velvety smoky vetiver oils, green cedar needles, and zesty bergamot orange.</p>
+                </div>
+                <button class="w-full py-2 bg-primary/5 hover:bg-primary hover:text-white text-primary border border-primary/20 rounded font-label-md text-xs uppercase tracking-wider smooth-transition">Discover Fragrance</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
