@@ -336,6 +336,38 @@
         </div>
       </section>
 
+      <!-- Cinematic Campaign Video Section (Solid background, added at the bottom) -->
+      <section class="relative z-25 bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
+        <div class="max-w-container-max mx-auto">
+          <div class="text-center mb-12">
+            <span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] block mb-4">The Campaign</span>
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-4">A Sensory Journey</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Watch the visual poetry and quiet luxury that defines AURA — where raw nature meets the purity of gold.</p>
+          </div>
+          
+          <!-- Video Container with Border and Shadows -->
+          <div class="relative max-w-4xl mx-auto rounded-xl overflow-hidden shadow-[0_15px_50px_rgba(0,0,0,0.15)] border border-secondary/10 bg-black aspect-video group">
+            <video class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500" 
+                   autoplay 
+                   muted 
+                   loop 
+                   playsinline>
+              <source src="/assets/luxury_composition.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            
+            <!-- Video Overlay for Premium Look -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+            
+            <!-- Play/Pause Control Button Overlay (Classic styling) -->
+            <button onclick="const v = this.closest('div').querySelector('video'); if(v.paused) { v.play(); this.querySelector('span').textContent = 'pause'; } else { v.pause(); this.querySelector('span').textContent = 'play_arrow'; }" 
+                    class="absolute bottom-6 right-6 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-primary smooth-transition shadow-lg">
+              <span class="material-symbols-outlined text-2xl">pause</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Newsletter (Solid background - Covers canvas) -->
       <section class="relative z-25 bg-surface-variant py-section-gap px-margin-mobile md:px-margin-desktop text-center">
         <div class="max-w-xl mx-auto">
