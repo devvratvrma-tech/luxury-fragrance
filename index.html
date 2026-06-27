@@ -21,54 +21,54 @@
             theme: {
                 extend: {
                     colors: {
-                        "surface": "#fcf9f8",
-                        "on-error-container": "#93000a",
-                        "on-primary-fixed": "#261900",
-                        "surface-container-low": "#f6f3f2",
-                        "tertiary-container": "#a6a5a1",
-                        "surface-dim": "#dcd9d9",
-                        "outline-variant": "#d1c5b4",
-                        "on-surface-variant": "#4e4639",
-                        "on-primary-fixed-variant": "#5d4201",
-                        "on-secondary-fixed": "#2f1500",
-                        "on-primary": "#ffffff",
-                        "inverse-on-surface": "#f3f0ef",
-                        "on-primary-container": "#4e3700",
-                        "background": "#fcf9f8",
-                        "on-tertiary-fixed": "#1b1c19",
-                        "surface-variant": "#e5e2e1",
-                        "primary-fixed": "#ffdea5",
-                        "on-error": "#ffffff",
-                        "tertiary": "#5e5e5b",
-                        "secondary-fixed-dim": "#f8b988",
-                        "error": "#ba1a1a",
-                        "surface-container-lowest": "#ffffff",
-                        "primary": "#775a19",
-                        "surface-container": "#f0eded",
-                        "inverse-surface": "#313030",
-                        "on-tertiary": "#ffffff",
-                        "secondary-fixed": "#ffdcc3",
-                        "on-surface": "#1c1b1b",
-                        "outline": "#7f7667",
-                        "surface-tint": "#775a19",
-                        "surface-container-highest": "#e5e2e1",
-                        "secondary-container": "#ffbf8d",
-                        "inverse-primary": "#e9c176",
-                        "error-container": "#ffdad6",
-                        "surface-bright": "#fcf9f8",
-                        "on-secondary": "#ffffff",
-                        "secondary": "#83532a",
-                        "on-secondary-container": "#794b23",
-                        "on-tertiary-fixed-variant": "#474744",
-                        "tertiary-fixed-dim": "#c8c6c2",
-                        "on-tertiary-container": "#3b3b38",
-                        "on-background": "#1c1b1b",
-                        "primary-container": "#c5a059",
-                        "primary-fixed-dim": "#e9c176",
-                        "on-secondary-fixed-variant": "#673c15",
-                        "tertiary-fixed": "#e4e2dd",
-                        "surface-container-high": "#eae7e7"
-                    },
+          "surface": "#fcf9f8",
+          "on-error-container": "#93000a",
+          "on-primary-fixed": "#261900",
+          "surface-container-low": "#f6f3f2",
+          "tertiary-container": "#a6a5a1",
+          "surface-dim": "#dcd9d9",
+          "outline-variant": "#d1c5b4",
+          "on-surface-variant": "#4e4639",
+          "on-primary-fixed-variant": "#5d4201",
+          "on-secondary-fixed": "#2f1500",
+          "on-primary": "#ffffff",
+          "inverse-on-surface": "#f3f0ef",
+          "on-primary-container": "#4e3700",
+          "background": "#fcf9f8",
+          "on-tertiary-fixed": "#1b1c19",
+          "surface-variant": "#e5e2e1",
+          "primary-fixed": "#ffdea5",
+          "on-error": "#ffffff",
+          "tertiary": "#5e5e5b",
+          "secondary-fixed-dim": "#f8b988",
+          "error": "#ba1a1a",
+          "surface-container-lowest": "#ffffff",
+          "primary": "#775a19",
+          "surface-container": "#f0eded",
+          "inverse-surface": "#313030",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed": "#ffdcc3",
+          "on-surface": "#1c1b1b",
+          "outline": "#7f7667",
+          "surface-tint": "#775a19",
+          "surface-container-highest": "#e5e2e1",
+          "secondary-container": "#ffbf8d",
+          "inverse-primary": "#e9c176",
+          "error-container": "#ffdad6",
+          "surface-bright": "#fcf9f8",
+          "on-secondary": "#ffffff",
+          "secondary": "#83532a",
+          "on-secondary-container": "#794b23",
+          "on-tertiary-fixed-variant": "#474744",
+          "tertiary-fixed-dim": "#c8c6c2",
+          "on-tertiary-container": "#3b3b38",
+          "on-background": "#1c1b1b",
+          "primary-container": "#c5a059",
+          "primary-fixed-dim": "#e9c176",
+          "on-secondary-fixed-variant": "#673c15",
+          "tertiary-fixed": "#e4e2dd",
+          "surface-container-high": "#eae7e7"
+},
                     borderRadius: {
                         "DEFAULT": "0.125rem",
                         "lg": "0.25rem",
@@ -126,11 +126,6 @@
       </div>
     </div>
 
-    <!-- Fixed Animation Canvas Background -->
-    <div class="canvas-container">
-      <canvas id="animation-canvas"></canvas>
-    </div>
-
     <!-- TopNavBar -->
     <nav class="bg-white/70 backdrop-blur-xl fixed top-0 w-full z-50 h-20 border-b border-secondary/10">
       <div class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto h-full">
@@ -159,57 +154,37 @@
     <main class="pt-20">
       
       <!-- Hero Section (Transparent background, Canvas visible underneath) -->
+      
+      <!-- Fixed Video Background -->
+      <div class="fixed inset-0 w-full h-screen z-[-1] overflow-hidden bg-black pointer-events-none">
+        <video class="absolute inset-0 w-full h-full object-cover opacity-90" autoplay muted loop playsinline>
+          <source src="/assets/hero_video_2.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-black/20"></div>
+      </div>
+
+      <!-- Empty Section to let video play first -->
+      <section class="relative h-[90vh] w-full z-10 pointer-events-none"></section>
+
+      <!-- Welcome Text Section (Appears after scrolling) -->
       <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
-        <div class="absolute inset-0 z-0 bg-gradient-to-b from-white/10 via-transparent to-background/50 pointer-events-none"></div>
-        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
-          <span class="welcome-text block font-label-lg text-label-lg uppercase tracking-[0.2em] text-primary mb-4 opacity-0 transform translate-y-3 transition-all duration-[1200ms] ease-out">
+        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-black/40 p-12 rounded-xl border border-white/10 backdrop-blur-md shadow-2xl">
+          <span class="welcome-text block font-label-lg text-label-lg uppercase tracking-[0.2em] text-white mb-4 opacity-0 transform translate-y-3 transition-all duration-[1200ms] ease-out">
             Welcome to the world of luxury fragrances
           </span>
-          <h1 class="font-display-lg text-display-lg text-on-primary-fixed mb-6 drop-shadow-sm">The Essence of Liquid Gold</h1>
-          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Discover AURA — where scent meets the purity of water in an alchemy of raw elegance.</p>
-        </div>
-      </section>
-
-      <!-- Brand Narrative (Philosophy) Section (Transparent background, Canvas visible underneath) -->
-      <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
-        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-background/30 pointer-events-none"></div>
-        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
-          <span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] block mb-4">The Philosophy</span>
-          <h2 class="font-display-lg text-display-lg text-primary mb-6">Pure as Water,<br>Rich as Gold</h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl mx-auto">
-            Crafted in Paris, our fragrances are distilled to capture the raw elegance of nature. A symphony of amber and light, designed for those who appreciate the quiet luxury of absolute purity. Every drop is a testament to meticulous artistry.
-          </p>
-          <button onclick="document.getElementById('nav-collections').click()" class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-DEFAULT font-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors shadow-lg smooth-transition">
-            <span>View Atelier Blends</span>
+          <h1 class="font-display-lg text-display-lg text-white mb-6 drop-shadow-sm">The Essence of Liquid Gold</h1>
+          <p class="font-body-lg text-body-lg text-white/90 max-w-xl mx-auto mb-8">Discover AURA — where scent meets the purity of water in an alchemy of raw elegance.</p>
+          <button id="hero-explore" class="inline-flex items-center gap-2 bg-white/20 text-white px-8 py-4 rounded-DEFAULT font-label-lg text-label-lg uppercase tracking-widest border border-white/30 hover:bg-white/40 transition-colors shadow-lg backdrop-blur-sm smooth-transition hover:-translate-y-1 pointer-events-auto">
+            <span>Explore the Collection</span>
             <span class="material-symbols-outlined text-sm">arrow_forward</span>
           </button>
         </div>
       </section>
 
-      <!-- Olfactive Atelier Section (Transparent background, Canvas visible underneath) -->
-      <section class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop z-10 scroll-section">
-        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-background/30 pointer-events-none"></div>
-        <div class="relative z-10 text-center max-w-3xl mx-auto glass-effect bg-white/40 p-12 rounded-xl border border-secondary/10">
-          <span class="font-label-lg text-label-lg text-primary uppercase tracking-[0.2em] block mb-4">The Atelier</span>
-          <h2 class="font-display-lg text-display-lg text-on-background mb-6">Curating Time & Essence</h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8 max-w-xl mx-auto">
-            Our master perfumers capture slices of nature's beauty in geometric, hand-polished crystal. The collection represents an evolution of scent, from fresh solar minerals to deep, resinous ouds.
-          </p>
-          <div class="flex justify-center gap-12 mt-6 mb-8">
-            <div>
-              <span class="font-display-lg text-5xl text-primary font-light block">08</span>
-              <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Exclusive Blends</span>
-            </div>
-            <div class="border-l border-secondary/20 pl-12">
-              <span class="font-display-lg text-5xl text-primary font-light block">238</span>
-              <span class="font-label-md text-xs uppercase tracking-widest text-on-surface-variant block mt-1">Numbered Bottles</span>
-            </div>
-          </div>
-          <button id="hero-explore" class="bg-primary text-on-primary px-8 py-4 rounded-DEFAULT font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary/90 transition-colors shadow-[0_4px_40px_rgba(119,90,25,0.15)] smooth-transition hover:-translate-y-1">
-            Explore the Collection
-          </button>
-        </div>
-      </section>
+
+      
+
+      
 
       <!-- Product Showcase (Solid background - Slides up and covers the canvas) -->
       <section class="relative z-25 bg-background py-section-gap px-margin-mobile md:px-margin-desktop border-t border-secondary/5">
@@ -356,7 +331,7 @@
                    muted 
                    loop 
                    playsinline>
-              <source src="/assets/luxury_composition.mp4" type="video/mp4">
+              <source src="/assets/hero_video.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
             
